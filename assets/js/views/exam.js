@@ -43,21 +43,21 @@
     const quickBest = past.filter((s) => /^mock exam$/i.test(s.type)).reduce((m, s) => Math.max(m, s.pct), 0);
     const secs = buildFull();
     root.innerHTML = `
-      ${S.ui.pageHead({ kicker: 'Practice', title: 'Mock exam', jp: 'もぎしけん', desc: 'Test yourself under real conditions. The full mock follows the JLPT N5 format and scoring, so you can see if you would pass today.' })}
+      ${S.ui.pageHead({ title: 'Mock exam', jp: 'もぎしけん', desc: 'Test yourself under real conditions. The full mock follows the JLPT N5 format and scoring, so you can see if you would pass today.' })}
       <section class="card exam-intro">
-        <h2 class="card-title"><span class="glyph sm" lang="ja">試</span> Full JLPT N5 mock</h2>
-        <div class="exam-sections">${secs.map((s, i) => `<div class="exam-sec"><span class="exam-sec-n">${i + 1}</span><b>${esc(s.title)}</b><span class="muted small" lang="ja">${esc(s.jp)}</span><span class="small">${s.questions.length} questions · ${s.minutes} min</span></div>`).join('')}</div>
+        <h2 class="card-title">Full JLPT N5 mock</h2>
+        <div class="exam-sections">${secs.map((s, i) => `<div class="exam-sec"><span class="exam-sec-n">${i + 1}</span><b>${esc(s.title)}</b><span class="muted small" lang="ja">${esc(s.jp)}</span><span class="small">${s.questions.length} questions, ${s.minutes} min</span></div>`).join('')}</div>
         <ul class="checklist">
           <li>Scored like the real JLPT: <b>language knowledge & reading out of 120</b>, <b>listening out of 60</b>.</li>
           <li>To pass you need <b>80 / 180</b> overall <i>and</i> at least 38 and 19 in the two parts.</li>
           <li>Each section has its own timer. You can move between questions and change answers until you submit the section.</li>
           <li>Questions are drawn at random, so every attempt is different.${S.ai.useVoice() ? ' Listening uses ChatGPT voices.' : ''}</li>
         </ul>
-        ${fulls.length ? `<p class="muted">Attempts: ${fulls.length} · best score <b>${best} / 180</b></p>` : ''}
+        ${fulls.length ? `<p class="muted">Attempts: ${fulls.length}, best score <b>${best} / 180</b></p>` : ''}
         <button class="btn primary lg" data-full>${S.icon('play')} Start full mock (90 min)</button>
       </section>
       <section class="card">
-        <h2 class="card-title"><span class="glyph sm" lang="ja">速</span> Quick test</h2>
+        <h2 class="card-title">Quick test</h2>
         <p class="muted">${QUICK.per * 3} questions (grammar, kanji, vocabulary) in ${QUICK.minutes} minutes, with an explanation after each answer.${quickBest ? ` Best: <b>${quickBest}%</b>.` : ''}</p>
         <button class="btn" data-quick>${S.icon('play')} Start quick test</button>
       </section>`;
@@ -92,7 +92,7 @@
         <div class="kicker">Section ${si + 1} of ${sections.length}</div>
         <h2>${esc(s.title)} <span class="muted" lang="ja">${esc(s.jp)}</span></h2>
         <p class="muted">${esc(s.desc)}</p>
-        <p><b>${s.questions.length} questions · ${s.minutes} minutes</b></p>
+        <p><b>${s.questions.length} questions, ${s.minutes} minutes</b></p>
         <button class="btn primary lg" data-begin>${S.icon('play')} Begin section</button></section>`;
       S.$('[data-begin]', root).addEventListener('click', () => {
         qi = 0; left = s.minutes * 60;
@@ -164,7 +164,7 @@
       const wrong = sections.flatMap((s) => s.questions).filter((q) => answers.get(q) !== q.answer);
       window.scrollTo(0, 0);
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Mock exam', title: r.pass ? '合格 — you passed!' : 'Not quite a pass yet', desc: r.pass ? 'At this level you would pass the JLPT N5. 頑張りましたね！' : 'Look at the weakest part below and focus your study there.' })}
+        ${S.ui.pageHead({ title: r.pass ? '合格 — you passed!' : 'Not quite a pass yet', desc: r.pass ? 'At this level you would pass the JLPT N5. 頑張りましたね！' : 'Look at the weakest part below and focus your study there.' })}
         <section class="card jlpt-score">
           <div class="jlpt-total ${r.pass ? 'pass' : ''}"><span class="hanko-lg" lang="ja">${r.pass ? '合格' : '不合格'}</span><b>${r.total}</b><span>/ 180</span><small>pass mark 80</small></div>
           <div class="jlpt-parts">

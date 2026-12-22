@@ -31,18 +31,18 @@
     const done = doneCount(), total = GRAMMAR_COURSE.length;
     const next = nextModule();
     root.innerHTML = `
-      ${S.ui.pageHead({ kicker: 'Learn', title: 'Grammar course', jp: 'ぶんぽう', desc: `${total} step-by-step lessons that take you through every JLPT N5 grammar point — clear explanations, “how to build it” formulas, examples with audio, common mistakes and a quiz. Score ${PASS}/5 to complete a lesson.` })}
+      ${S.ui.pageHead({ title: 'Grammar course', jp: 'ぶんぽう', desc: `${total} step-by-step lessons that take you through every JLPT N5 grammar point — clear explanations, “how to build it” formulas, examples with audio, common mistakes and a quiz. Score ${PASS}/5 to complete a lesson.` })}
       <section class="card course-summary">
         ${S.ui.ring(S.pct(done, total), { size: 84, stroke: 8 })}
         <div class="grow"><h2>${done} of ${total} lessons complete</h2>
-          <p class="muted">${next ? `Up next: <b>Lesson ${next.n} · ${esc(next.title)}</b>` : 'You’ve finished the whole course — おめでとう！ Try the mock exam next.'}</p></div>
+          <p class="muted">${next ? `Up next: <b>Lesson ${next.n}: ${esc(next.title)}</b>` : 'You’ve finished the whole course — おめでとう！ Try the mock exam next.'}</p></div>
         ${next ? `<a class="btn primary lg" href="#/course/${esc(next.id)}">${S.icon('play')} ${done ? 'Continue' : 'Start lesson 1'}</a>` : '<a class="btn primary lg" href="#/exam">Take the mock exam</a>'}
       </section>
       ${COURSE_UNITS.map((u) => {
         const mods = GRAMMAR_COURSE.filter((m) => m.unit === u.n);
         if (!mods.length) return '';
         const ud = mods.filter((m) => p[m.id]?.done).length;
-        return `<section class="section-block course-unit" style="--unit:${u.color}">
+        return `<section class="section-block course-unit">
           <h2 class="section-title"><span class="unit-badge">Unit ${u.n}</span> ${esc(u.title)} <span class="muted" lang="ja">${esc(u.jp)}</span><span class="spacer"></span><span class="muted small">${ud}/${mods.length}</span></h2>
           <div class="module-grid">${mods.map((m) => {
             const r = p[m.id];
@@ -66,32 +66,33 @@
 
     root.innerHTML = `
       <nav class="lesson-nav"><a class="btn ghost sm" href="#/course">${S.icon('left')} All lessons</a><span class="muted small">Lesson ${m.n} of ${GRAMMAR_COURSE.length}</span></nav>
-      <header class="page-head course-head" style="--unit:${u.color}">
+      <header class="page-head course-head">
         <div class="page-head-text">
-          <div class="kicker"><span class="unit-badge">Unit ${u.n} · ${esc(u.title)}</span></div>
+          <p class="unit-line">Unit ${u.n}, ${esc(u.title)}</p>
           <h1>${esc(m.title)}</h1>
           <p class="lead">${esc(m.summary)}</p>
-        </div>
         <div class="page-head-actions">
           ${r?.done ? `<span class="badge good">${S.icon('check')} Completed</span>` : ''}
           ${S.ui.bm(`course_${m.id}`, { type: 'grammar', label: m.title, detail: m.summary })}
         </div>
+        </div>
+        <span class="sq head-sq" aria-hidden="true">${m.n}</span>
       </header>
 
       <section class="card">
-        <h2 class="card-title"><span class="glyph sm" lang="ja">式</span> How to build it</h2>
+        <h2 class="card-title">How to build it</h2>
         <div class="formulas">${m.formulas.map((f) => `<div class="formula"><span class="formula-label">${esc(f.label)}</span><span class="formula-f" lang="ja">${esc(f.f)}</span></div>`).join('')}</div>
       </section>
 
       <section class="card prose">
-        <h2 class="card-title"><span class="glyph sm" lang="ja">説</span> Explanation</h2>
+        <h2 class="card-title">Explanation</h2>
         ${m.explain.map(md).join('')}
         ${m.table ? `<div class="table-wrap"><table class="table"><thead><tr>${m.table.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
           <tbody>${m.table.rows.map((row) => `<tr>${row.map((c, i) => `<td ${i ? 'lang="ja"' : 'class="strong"'}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
       </section>
 
       <section class="card">
-        <h2 class="card-title"><span class="glyph sm" lang="ja">例</span> Examples <span class="muted">tap ${S.icon('volume')} to listen</span></h2>
+        <h2 class="card-title">Examples <span class="muted">tap the speaker to listen</span></h2>
         <ul class="examples">${m.examples.map((ex) => `
           <li class="example">
             <div class="example-jp" lang="ja">${esc(ex.jp)} ${S.ui.speak(ex.jp)}</div>
@@ -102,14 +103,14 @@
       </section>
 
       ${m.mistakes?.length ? `<section class="card">
-        <h2 class="card-title"><span class="glyph sm" lang="ja">誤</span> Common mistakes</h2>
+        <h2 class="card-title">Common mistakes</h2>
         <div class="mistakes">${m.mistakes.map((x) => `<div class="mistake">
           <div class="mistake-row bad">${S.icon('x')}<span lang="ja">${esc(x.wrong)}</span></div>
           <div class="mistake-row good">${S.icon('check')}<span lang="ja">${esc(x.right)}</span></div>
           <p class="muted small">${esc(x.why)}</p></div>`).join('')}</div>
       </section>` : ''}
 
-      ${m.tips?.length ? `<div class="callout tips">${m.tips.map((t) => `<p>💡 ${md(t).replace(/^<p>|<\/p>$/g, '')}</p>`).join('')}</div>` : ''}
+      ${m.tips?.length ? `<div class="callout tips">${m.tips.map((t) => `<p>${md(t).replace(/^<p>|<\/p>$/g, '')}</p>`).join('')}</div>` : ''}
 
       <section class="card course-quiz" data-quiz></section>
 
@@ -140,7 +141,7 @@
       const n = Object.keys(picked).length;
       const score = qs.filter((q, i) => picked[i] === q.answer).length;
       el.innerHTML = `
-        <h2 class="card-title"><span class="glyph sm" lang="ja">問</span> Check yourself <span class="muted">${n}/${qs.length} answered</span></h2>
+        <h2 class="card-title">Check yourself <span class="muted">${n}/${qs.length} answered</span></h2>
         <ol class="cq-list">${qs.map((q, i) => {
           const a = picked[i];
           return `<li class="cq">

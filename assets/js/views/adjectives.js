@@ -11,7 +11,7 @@
     render(root) {
       let type = 'all';
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Learn', title: 'Adjectives', jp: 'けいようし', desc: 'Japanese adjectives come in two families that conjugate differently. Learn them in opposite pairs — twice the words for the same effort.', actions: `<button class="btn" data-add>${S.icon('plus')} Add pair</button><button class="btn primary" data-go="review?deck=adj">${S.icon('cards')} Flashcards</button>` })}
+        ${S.ui.pageHead({ title: 'Adjectives', jp: 'けいようし', desc: 'Japanese adjectives come in two families that conjugate differently. Learn them in opposite pairs — twice the words for the same effort.', actions: `<button class="btn" data-add>${S.icon('plus')} Add pair</button><button class="btn primary" data-go="review?deck=adj">${S.icon('cards')} Flashcards</button>` })}
         <div class="grid-2">
           <section class="card"><h2 class="card-title">${S.ui.badge('い', 'iadj')} い-adjectives</h2>
             <p class="muted">End in い. Drop the final い and add endings.</p>${formsTable(I_FORMS)}

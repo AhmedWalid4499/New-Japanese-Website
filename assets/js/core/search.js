@@ -7,7 +7,7 @@
   function buildIndex() {
     const items = [];
     (S.NAV || []).forEach((g) => g.items.forEach((n) => items.push({ kind: 'Page', title: n.label, sub: n.desc || g.group, jp: n.glyph, route: n.id, keys: `${n.label} ${n.desc || ''}` })));
-    KANJI.forEach((k) => items.push({ kind: 'Kanji', title: `${k.char}  ${k.meaning}`, sub: `On ${k.on} · Kun ${k.kun || '—'}`, route: `kanji/${k.char}`, keys: `${k.char} ${k.meaning} ${k.on} ${k.kun}` }));
+    KANJI.forEach((k) => items.push({ kind: 'Kanji', title: `${k.char}  ${k.meaning}`, sub: `On ${k.on}, Kun ${k.kun || '—'}`, route: `kanji/${k.char}`, keys: `${k.char} ${k.meaning} ${k.on} ${k.kun}` }));
     [...VOCAB, ...S.store.custom.list('vocab')].forEach((v) => items.push({ kind: 'Word', title: `${v.jp}`, sub: `${v.read || ''} — ${v.en}`, route: `vocab?q=${encodeURIComponent(v.jp)}`, keys: `${v.jp} ${v.read} ${v.en}` }));
     GRAMMAR_SECTIONS.forEach((sec) => sec.items.forEach((g, i) => items.push({ kind: 'Grammar', title: g.pattern, sub: g.meaning, route: `grammar/${sec.id}-${i}`, keys: `${g.pattern} ${g.meaning} ${g.structure}` })));
     SURVIVAL_PHRASES.forEach((p, i) => items.push({ kind: 'Phrase', title: p.jp, sub: `${p.rom} — ${p.en}`, route: `phrases/${i}`, keys: `${p.jp} ${p.rom} ${p.en}` }));

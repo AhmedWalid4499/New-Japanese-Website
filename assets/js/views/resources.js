@@ -4,7 +4,7 @@
   S.view('resources', {
     render(root) {
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Explore', title: 'Resources', jp: 'しりょう', desc: 'The best free and paid sites to go alongside Sakura Study.' })}
+        ${S.ui.pageHead({ title: 'Resources', jp: 'しりょう', desc: 'The best free and paid sites to go alongside Sakura Study.' })}
         <div class="resource-grid">${RESOURCES.map((r) => `
           <a class="card resource" href="${esc(r.url)}" target="_blank" rel="noopener">
             <span class="resource-icon" aria-hidden="true">${esc(r.icon)}</span>

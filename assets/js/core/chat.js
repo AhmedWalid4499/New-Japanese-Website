@@ -82,7 +82,7 @@
 
   // Shown wherever an AI feature needs a key that hasn't been added yet
   S.aiKeyNeeded = (what) => `<section class="card center hero-card">
-    <div class="glyph huge" lang="ja">鍵</div>
+    <div class="sq xl" lang="ja">鍵</div>
     <h2>Add your Claude API key</h2>
     <p class="muted">${esc(what)} runs on Claude with your own Anthropic account. Paste an API key in settings — it stays in this browser only.</p>
     <div class="row gap center"><a class="btn primary" href="#/account?ai=1">${S.icon('pencil')} Add API key</a>

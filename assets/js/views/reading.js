@@ -20,7 +20,7 @@
   function list(root, state) {
     const all = S.readingPassages();
     root.innerHTML = `
-      ${S.ui.pageHead({ kicker: 'Practice', title: 'Reading', jp: 'どっかい', desc: `${all.length} N5-level passages. Read the questions first so you know what to look for.` })}
+      ${S.ui.pageHead({ title: 'Reading', jp: 'どっかい', desc: `${all.length} N5-level passages. Read the questions first so you know what to look for.` })}
       <div class="toolbar">
         ${S.ui.chips('topic', [{ value: 'all', label: 'All topics' }, ...Object.entries(TOPICS).map(([value, label]) => ({ value, label, count: all.filter((p) => p.cat === value).length }))], state.topic)}
         ${S.ui.chips('level', [{ value: 'all', label: 'Any level' }, ...Object.entries(LEVELS).map(([value, label]) => ({ value, label }))], state.level)}
@@ -53,7 +53,7 @@
   function test(root, p) {
     const picks = {};
     root.innerHTML = `
-      ${S.ui.pageHead({ kicker: 'Reading', title: p.title, desc: p.titleEn ? esc(p.titleEn) : '', actions: `<a class="btn ghost" href="#/reading">${S.icon('left')} All passages</a>` })}
+      ${S.ui.pageHead({ title: p.title, desc: p.titleEn ? esc(p.titleEn) : '', actions: `<a class="btn ghost" href="#/reading">${S.icon('left')} All passages</a>` })}
       <div class="reading-layout">
         <article class="card passage">
           <div class="row gap"><b>Passage</b><span class="spacer"></span>${S.ui.speak(p.passage, { label: 'Listen' })}</div>

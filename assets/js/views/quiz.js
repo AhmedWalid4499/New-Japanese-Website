@@ -66,15 +66,15 @@
 
   function hub(root, preselect) {
     root.innerHTML = `
-      ${S.ui.pageHead({ kicker: 'Practice', title: 'Quizzes', jp: 'クイズ', desc: 'Quick multiple-choice rounds. Use the number keys <kbd>1</kbd>–<kbd>4</kbd> to answer and <kbd>Enter</kbd> to continue.' })}
+      ${S.ui.pageHead({ title: 'Quizzes', jp: 'クイズ', desc: 'Quick multiple-choice rounds. Use the number keys <kbd>1</kbd>–<kbd>4</kbd> to answer and <kbd>Enter</kbd> to continue.' })}
       <div class="quiz-grid">${Object.entries(QUIZZES).map(([key, z]) => `
         <form class="card quiz-setup ${key === preselect ? 'focus' : ''}" data-quiz="${key}">
-          <div class="quiz-setup-head"><span class="glyph big" lang="ja">${z.glyph}</span><div><h2>${esc(z.title)}</h2><p class="muted">${esc(z.desc)}</p></div></div>
+          <div class="quiz-setup-head"><span class="sq" lang="ja">${z.glyph}</span><div><h2>${esc(z.title)}</h2><p class="muted">${esc(z.desc)}</p></div></div>
           ${z.fields.map(([name, label, opts]) => `<label class="field inline"><span class="field-label">${esc(label)}</span>
             <select name="${name}">${opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select></label>`).join('')}
           <button class="btn primary block" type="submit">${S.icon('play')} Start</button>
         </form>`).join('')}</div>
-      <section class="card tip row gap"><span class="glyph big" lang="ja">試</span><div><h2 class="card-title">Ready for the real thing?</h2><p class="muted">The mock exam mixes grammar, kanji and vocabulary under a 35-minute timer.</p></div><span class="spacer"></span><button class="btn" data-go="exam">Open mock exam ${S.icon('arrow')}</button></section>`;
+      <section class="card row gap wrap"><div class="grow"><h2 class="card-title">Think you’re ready?</h2><p class="muted">The mock exam follows the JLPT N5 format and scoring, section by section.</p></div><button class="btn" data-go="exam">Open mock exam</button></section>`;
 
     S.$$('form[data-quiz]', root).forEach((f) => f.addEventListener('submit', (e) => {
       e.preventDefault();

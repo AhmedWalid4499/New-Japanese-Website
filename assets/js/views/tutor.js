@@ -16,7 +16,7 @@ Learner progress: ${S.ai.learnerContext()}`;
   S.view('tutor', {
     render(root) {
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Practice', title: 'AI tutor', jp: 'せんせい', desc: 'A Claude-powered teacher who knows your progress. Tap the speaker on any reply to hear the Japanese.', actions: S.ai.hasChat() ? `<button class="btn ghost" data-new>${S.icon('refresh')} New chat</button>` : '' })}
+        ${S.ui.pageHead({ title: 'AI tutor', jp: 'せんせい', desc: 'A Claude-powered teacher who knows your progress. Tap the speaker on any reply to hear the Japanese.', actions: S.ai.hasChat() ? `<button class="btn ghost" data-new>${S.icon('refresh')} New chat</button>` : '' })}
         <div data-body></div>`;
       const body = S.$('[data-body]', root);
       if (!S.ai.hasChat()) { try { sessionStorage.removeItem('sakura_ask'); } catch (e) {} body.innerHTML = S.aiKeyNeeded('The AI tutor'); return; }

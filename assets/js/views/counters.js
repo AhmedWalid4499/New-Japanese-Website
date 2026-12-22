@@ -6,11 +6,13 @@
   function counterHtml(c, key, open) {
     const header = c.id === 'hon_long';
     const rows = header ? c.rows.slice(1) : c.rows || [];
+    // Titles repeat the counter itself (“〜本 (ほん) — Long Thin Objects”); it's already shown beside them
+    const name = c.title.replace(/^.*— /, '').replace(/\s*\([^)]*[ぁ-ん][^)]*\)/, '');
     const irregular = rows.filter((r) => r.irreg).length;
     return `<details class="card counter" id="ctr-${key}" ${open ? 'open' : ''}>
       <summary>
         <span class="counter-emoji" aria-hidden="true">${esc(c.emoji || '•')}</span>
-        <span class="counter-title"><b>${esc(c.title)}</b><span class="counter-suffix" lang="ja">${esc(c.suffix)}</span></span>
+        <span class="counter-title"><span class="counter-suffix" lang="ja">${esc(c.suffix)}</span><b>${esc(name)}</b></span>
         ${irregular ? S.ui.badge(`${irregular} irregular`, 'warn') : ''}
         ${c._custom ? S.ui.badge('mine', 'soft') : ''}
         <span class="chev">${S.icon('down')}</span>
@@ -37,7 +39,7 @@
       let cat = 'all';
       const target = params[0];
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Learn', title: 'Counters', jp: 'じょすうし', desc: 'In Japanese you can’t say “three books” with the number alone — you attach a counter that depends on <i>what</i> you count. Many change sound at 1, 3, 6, 8 and 10; those are marked <b>irregular</b>.', actions: `<button class="btn" data-add>${S.icon('plus')} Add counter</button>` })}
+        ${S.ui.pageHead({ title: 'Counters', jp: 'じょすうし', desc: 'In Japanese you can’t say “three books” with the number alone — you attach a counter that depends on <i>what</i> you count. Many change sound at 1, 3, 6, 8 and 10; those are marked <b>irregular</b>.', actions: `<button class="btn" data-add>${S.icon('plus')} Add counter</button>` })}
         <div class="toolbar">${S.ui.chips('cat', CATS.map(([value, label]) => ({ value, label })), cat)}
           <button class="btn ghost sm" data-expand>Expand all</button></div>
         <div class="stack" data-list></div>`;

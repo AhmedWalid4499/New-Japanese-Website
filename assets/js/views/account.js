@@ -17,7 +17,7 @@
       </form>
       <div class="divider"><span>or</span></div>
       <button class="btn block" data-google>${GOOGLE} Continue with Google</button>
-      <p class="center small">${signup ? 'Already have an account? <button class="link" data-mode="signin">Sign in</button>' : 'New here? <button class="link" data-mode="signup">Create an account</button> · <button class="link" data-forgot>Forgot password?</button>'}</p>
+      <p class="center small">${signup ? 'Already have an account? <button class="link" data-mode="signin">Sign in</button>' : 'New here? <button class="link" data-mode="signup">Create an account</button> <button class="link" data-forgot>Forgot password?</button>'}</p>
     </section>`;
   }
 
@@ -50,7 +50,7 @@
       <span class="key-input"><input name="${name}" type="password" value="${esc(value)}" placeholder="${ph}" autocomplete="off" spellcheck="false"><button type="button" class="btn-icon" data-reveal-key title="Show / hide">${S.icon('eye')}</button></span>
       <span class="field-hint">${hint}</span></label>`;
     return `<section class="card" id="ai-settings">
-      <h2 class="card-title"><span class="glyph sm" lang="ja">鍵</span> AI & voice</h2>
+      <h2 class="card-title">AI & voice</h2>
       <p class="muted">Add your own keys: <b>Claude</b> powers the <a href="#/tutor">AI tutor</a>, your <a href="#/myplan">study plan</a>, writing corrections, new stories and dialogues, and speaking feedback; <b>ChatGPT</b> provides natural Japanese voices and listens when you <a href="#/speaking">practise speaking</a>. The same keys work in the iPhone app. Keys are stored <b>only in this browser</b> — never synced or backed up, and only ever sent to Anthropic or OpenAI. Usage is billed to your own accounts.</p>
       <form class="form" data-ai-form>
         <div class="grid-2">
@@ -88,7 +88,7 @@
       const u = S.cloud.user;
       const s = S.store.settings.all();
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Account', title: 'Account & settings' })}
+        ${S.ui.pageHead({ title: 'Account & settings' })}
         <div class="grid-2 top">
           ${u ? profilePanel(u) : authPanel(this.mode)}
           <section class="card">
@@ -111,7 +111,7 @@
             <button class="btn danger ghost" data-reset>${S.icon('trash')} Reset all progress</button>
           </div>
         </section>
-        <p class="muted small center">Sakura Study — JLPT N5 study guide · © 2026 Ahmed El Bourgy</p>`;
+        `;
 
       const msg = (text, kind = 'bad') => { const m = S.$('[data-msg]', root); if (m) { m.hidden = false; m.className = `msg ${kind}`; m.textContent = text; } };
       const busy = (btn, on) => { if (btn) { btn.disabled = on; btn.classList.toggle('loading', on); } };

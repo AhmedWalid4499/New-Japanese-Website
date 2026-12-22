@@ -16,7 +16,7 @@ Press <kbd>/</kbd> or <kbd>Ctrl/⌘ K</kbd> anywhere to search everything.
 ## File structure
 
 ```
-index.html              App shell (sidebar, top bar) — loads everything below
+index.html              App shell (top menu, page area) — loads everything below
 assets/css/app.css      All styling: design tokens (light/dark), components, pages
 assets/js/
   data/                 ← The content. Plain lists you can edit.

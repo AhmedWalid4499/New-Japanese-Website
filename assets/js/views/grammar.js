@@ -46,7 +46,7 @@
       const known = () => GRAMMAR_SECTIONS.reduce((a, s) => a + s.items.filter((_, i) => S.store.srs.get('grammar', `gc_${s.id}_${i}`) === 'known').length, 0);
 
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Learn', title: 'Grammar', jp: 'ぶんぽう', desc: `${total} JLPT N5 patterns organised by topic — a quick reference. For step-by-step lessons, follow the <a href="#/course">grammar course</a>. Mark each pattern <b>Know it</b> as you master it.`, actions: `<button class="btn" data-add>${S.icon('plus')} Add pattern</button>` })}
+        ${S.ui.pageHead({ title: 'Grammar', jp: 'ぶんぽう', desc: `${total} JLPT N5 patterns organised by topic — a quick reference. For step-by-step lessons, follow the <a href="#/course">grammar course</a>. Mark each pattern <b>Know it</b> as you master it.`, actions: `<button class="btn" data-add>${S.icon('plus')} Add pattern</button>` })}
         <div class="toolbar sticky">
           ${S.ui.chips('cat', [{ value: 'all', label: 'All' }, ...GRAMMAR_SECTIONS.map((s) => ({ value: s.id, label: SHORT[s.id] || s.title, count: s.items.length })), { value: 'mine', label: 'Mine', count: S.store.custom.list('grammar').length }], cat)}
           ${S.ui.searchBox('Search patterns, e.g. te-form, want, particle')}

@@ -24,15 +24,15 @@
       <span class="row gap-sm">${S.ui.badge(LEVELS[s.level] || 'N5', s.level === 1 ? 'good' : s.level === 3 ? 'warn' : 'soft')}${s.ai ? S.ui.badge('AI', 'accent') : ''}${r[s.id] ? `<span class="muted small">${S.icon('check')} ${r[s.id].best}%</span>` : ''}</span>
     </a>`;
     root.innerHTML = `
-      ${S.ui.pageHead({ kicker: 'Practice', title: 'Stories', jp: 'ものがたり', desc: 'Short graded stories. Tap any word to see its reading and meaning, listen line by line, then answer a few questions.' })}
+      ${S.ui.pageHead({ title: 'Stories', jp: 'ものがたり', desc: 'Short graded stories. Tap any word to see its reading and meaning, listen line by line, then answer a few questions.' })}
       <section class="card ai-gen">
-        <div class="grow"><h2 class="card-title">${S.icon('spark')} Write me a new story</h2>
+        <div class="grow"><h2 class="card-title">Write me a new story</h2>
           <p class="muted">Claude writes an original story at your level on any topic you like.</p></div>
         ${S.ai.hasChat() ? `<form class="row gap wrap" data-gen>
           <input name="topic" placeholder="Topic, e.g. a rainy day in Tokyo" maxlength="80">
           <select name="level">${Object.entries(LEVELS).map(([k, v]) => `<option value="${k}" ${k === '2' ? 'selected' : ''}>${v}</option>`).join('')}</select>
-          <button class="btn primary" type="submit">${S.icon('spark')} Write story</button></form>`
-          : `<a class="btn" href="#/account?ai=1">${S.icon('pencil')} Add a Claude key to generate stories</a>`}
+          <button class="btn primary" type="submit">Write story</button></form>`
+          : `<a class="btn" href="#/account?ai=1">${S.icon('pencil')} Add a Claude key</a>`}
       </section>
       ${[1, 2, 3].map((lv) => {
         const items = all().filter((s) => (s.level || 2) === lv);
@@ -121,7 +121,7 @@
     const qs = s.questions || [];
     const paintQ = () => {
       const n = Object.keys(picked).length, score = qs.filter((q, i) => picked[i] === q.ans).length;
-      qel.innerHTML = `<h2 class="card-title"><span class="glyph sm" lang="ja">問</span> Questions</h2>
+      qel.innerHTML = `<h2 class="card-title">Questions</h2>
         <ol class="cq-list">${qs.map((q, i) => `<li class="cq"><div class="cq-q">${esc(q.q)}</div>
           <div class="options inline">${q.opts.map((o, k) => `<button class="option sm ${picked[i] != null && k === q.ans ? 'correct' : ''} ${picked[i] === k && k !== q.ans ? 'wrong' : ''}" data-q="${i}" data-k="${k}" ${picked[i] != null ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div></li>`).join('')}</ol>
         ${n === qs.length && qs.length ? `<div class="cq-result ${score === qs.length ? 'pass' : ''}"><b>${score}/${qs.length}</b> ${score === qs.length ? '— perfect understanding! よくできました。' : '— tap words you missed and read it once more.'}</div>` : ''}
