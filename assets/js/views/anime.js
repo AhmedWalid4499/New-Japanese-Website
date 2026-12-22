@@ -42,7 +42,7 @@
     render(root) {
       let tab = 'trending';
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Explore', title: 'Anime corner', jp: 'アニメ', desc: 'Discover popular shows and practise reading with a simple Japanese summary of each one.' })}
+        ${S.ui.pageHead({ title: 'Anime corner', jp: 'アニメ', desc: 'Discover popular shows and practise reading with a simple Japanese summary of each one.' })}
         <div class="toolbar">${S.ui.tabs('tab', TABS, tab)}</div>
         <div class="anime-grid" data-grid></div>`;
       const grid = S.$('[data-grid]', root);

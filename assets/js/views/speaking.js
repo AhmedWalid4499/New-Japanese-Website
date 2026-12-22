@@ -59,7 +59,7 @@
   function home(root) {
     const can = S.ai.canListen();
     root.innerHTML = `
-      ${S.ui.pageHead({ kicker: 'Practice', title: 'Speaking', jp: 'はなす', desc: 'Say Japanese out loud and get instant feedback. Claude judges what you said and plays your conversation partner; ChatGPT gives the most accurate listening and the most natural voice.' })}
+      ${S.ui.pageHead({ title: 'Speaking', jp: 'はなす', desc: 'Say Japanese out loud and get instant feedback. Claude judges what you said and plays your conversation partner; ChatGPT gives the most accurate listening and the most natural voice.' })}
       ${can ? '' : '<div class="callout warn">This browser can’t use the microphone for speech recognition. Add a ChatGPT (OpenAI) key in <a href="#/account?ai=1">settings</a>, or use Safari or Chrome. You can still type your answers in conversations.</div>'}
       <div class="ai-status">${[
         [S.ai.hasChat(), 'Claude', 'feedback & conversation partner'],
@@ -68,11 +68,11 @@
       ].map(([on, name, what]) => `<span class="ai-pill ${on ? 'on' : ''}">${on ? S.icon('check') : S.icon('x')} <b>${name}</b> ${what}</span>`).join('')}
         ${!S.ai.hasChat() || !S.ai.hasOpenAI() ? '<a class="btn ghost sm" href="#/account?ai=1">Add keys</a>' : ''}</div>
       <section class="section-block"><h2 class="section-title">Repeat after me <span class="muted">pronunciation</span></h2>
-        <div class="tile-grid">${SENTENCE_SETS().map((s) => `<a class="tile" href="#/speaking/repeat/${s.id}"><span class="glyph" lang="ja">${s.id === 'phrases' ? '話' : s.id === 'course' ? '文' : '聴'}</span><span><b>${esc(s.label)}</b><small>${s.items.length} sentences · listen, then say it</small></span></a>`).join('')}</div>
+        <div class="tile-grid">${SENTENCE_SETS().map((s) => `<a class="tile" href="#/speaking/repeat/${s.id}"><span class="sq" lang="ja">${s.id === 'phrases' ? '話' : s.id === 'course' ? '文' : '聴'}</span><span><b>${esc(s.label)}</b><small>${s.items.length} sentences, listen, then say it</small></span></a>`).join('')}</div>
       </section>
       <section class="section-block"><h2 class="section-title">Conversations <span class="muted">role-play with Claude</span></h2>
         ${S.ai.hasChat() ? '' : S.aiKeyNeeded('Spoken role-play')}
-        <div class="tile-grid">${SCENARIOS.map((s) => `<a class="tile ${S.ai.hasChat() ? '' : 'disabled'}" href="#/speaking/talk/${s.id}"><span class="glyph" lang="ja">${s.glyph}</span><span><b>${esc(s.title)}</b><small>${esc(s.desc)}</small></span></a>`).join('')}</div>
+        <div class="tile-grid">${SCENARIOS.map((s) => `<a class="tile ${S.ai.hasChat() ? '' : 'disabled'}" href="#/speaking/talk/${s.id}"><span class="sq" lang="ja">${s.glyph}</span><span><b>${esc(s.title)}</b><small>${esc(s.desc)}</small></span></a>`).join('')}</div>
       </section>`;
   }
 
@@ -88,7 +88,7 @@
         <nav class="lesson-nav"><a class="btn ghost sm" href="#/speaking">${S.icon('left')} Speaking</a><span class="muted small">${i + 1} / ${items.length}</span></nav>
         ${S.ui.bar(S.pct(i, items.length))}
         <section class="card speak-card">
-          <div class="kicker">${esc(set.label)}${it.from ? ` · ${esc(it.from)}` : ''}</div>
+          <div class="kicker">${esc(set.label)}${it.from ? `, ${esc(it.from)}` : ''}</div>
           <div class="speak-target" lang="ja">${esc(it.jp)}</div>
           ${it.rom ? `<div class="muted">${esc(it.rom)}</div>` : ''}
           <div>${esc(it.en)}</div>
@@ -128,7 +128,7 @@
       const avg = done.length ? Math.round(done.reduce((a, b) => a + b, 0) / done.length) : 0;
       S.store.scores.add('Speaking', Math.round((avg / 100) * done.length), done.length || 1);
       if (avg >= 85) S.confetti();
-      root.innerHTML = `${S.ui.pageHead({ kicker: 'Speaking', title: 'Session complete' })}
+      root.innerHTML = `${S.ui.pageHead({ title: 'Session complete' })}
         <section class="card result"><div class="result-head">${S.ui.ring(avg, { size: 88, stroke: 8, tone: S.ui.scoreTone(avg) })}
           <div><h2>Average ${avg}%</h2><p class="lead">${avg >= 85 ? 'Your pronunciation is clear — すばらしい！' : 'Speaking gets easier every time you do it out loud.'}</p>
           <div class="row gap"><button class="btn primary" data-again>${S.icon('refresh')} 10 more</button><a class="btn" href="#/speaking">Back</a></div></div></div></section>`;

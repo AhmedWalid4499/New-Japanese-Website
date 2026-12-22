@@ -72,25 +72,25 @@ ${transcript}`;
     const current = plan.weeks.findIndex((w) => w.tasks.some((t) => !plan.done[t.text]));
     const byId = Object.fromEntries(sections().map((s) => [s.id, s]));
     root.innerHTML = `
-      ${S.ui.pageHead({ kicker: 'Your plan', title: plan.title, desc: esc(plan.summary), actions: `<button class="btn" data-adjust>${S.icon('pencil')} Adjust with AI</button><button class="btn ghost" data-restart>${S.icon('refresh')} Start over</button>` })}
+      ${S.ui.pageHead({ title: plan.title, desc: esc(plan.summary), actions: `<button class="btn" data-adjust>${S.icon('pencil')} Adjust with AI</button><button class="btn ghost" data-restart>${S.icon('refresh')} Start over</button>` })}
       <div class="grid-2 top">
         <section class="card plan-summary">
           ${S.ui.ring(S.pct(doneN, all.length), { size: 84, stroke: 8 })}
           <div><h2>${doneN} of ${all.length} tasks done</h2>
             <p class="muted">${current >= 0 ? `Now: <b>${esc(plan.weeks[current].label)}</b> — ${esc(plan.weeks[current].focus)}` : 'Plan complete — amazing work! 🎉'}</p>
-            <p class="small muted">About ${esc(plan.weeklyHours)} hours a week · updated ${S.fmtDate(plan.updated || plan.created)}</p></div>
+            <p class="small muted">About ${esc(plan.weeklyHours)} hours a week, updated ${S.fmtDate(plan.updated || plan.created)}</p></div>
         </section>
         <section class="card"><h2 class="card-title">Your daily session</h2>
           <ol class="routine">${plan.dailyRoutine.map((r) => `<li>${esc(r)}</li>`).join('')}</ol></section>
       </div>
       <ol class="timeline">${plan.weeks.map((w, wi) => {
         const n = w.tasks.filter((t) => plan.done[t.text]).length;
-        return `<li class="tl-item ${wi === current ? 'current' : ''} ${n === w.tasks.length ? 'complete' : ''}" style="--accent:var(--primary)">
+        return `<li class="tl-item ${wi === current ? 'current' : ''} ${n === w.tasks.length ? 'complete' : ''}">
           <span class="tl-dot">${n === w.tasks.length ? S.icon('check') : wi + 1}</span>
           <section class="card tl-card">
             <header class="row gap"><div><div class="kicker">${esc(w.label)}</div><h3>${esc(w.focus)}</h3></div><span class="spacer"></span><span class="muted small">${n}/${w.tasks.length}</span></header>
             <ul class="tasks">${w.tasks.map((t) => `<li class="task-row"><label class="check"><input type="checkbox" data-task="${esc(t.text)}" ${plan.done[t.text] ? 'checked' : ''}><span>${esc(t.text)}</span></label>
-              ${byId[t.section] ? `<a class="btn sm ghost" href="#/${t.section}"><span class="glyph sm" lang="ja">${byId[t.section].glyph}</span>${esc(byId[t.section].label)}</a>` : ''}</li>`).join('')}</ul>
+              ${byId[t.section] ? `<a class="btn sm ghost" href="#/${t.section}">${esc(byId[t.section].label)}</a>` : ''}</li>`).join('')}</ul>
           </section></li>`;
       }).join('')}</ol>
       ${plan.tips.length ? `<section class="card tip"><h2 class="card-title">Tips for you</h2><ul class="checklist">${plan.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>` : ''}`;
@@ -118,7 +118,7 @@ ${transcript}`;
 
   function interview(root, current) {
     root.innerHTML = `
-      ${S.ui.pageHead({ kicker: 'Study plan', title: current ? 'Adjust your plan' : 'Let’s build your plan', desc: 'Answer a few questions and Claude will design a week-by-week plan that fits your goals and schedule. Every task links to the right page here.', actions: current ? `<button class="btn ghost" data-back>${S.icon('left')} Back to plan</button>` : '<a class="btn ghost" href="#/plan">Use the standard 8-week roadmap</a>' })}
+      ${S.ui.pageHead({ title: current ? 'Adjust your plan' : 'Let’s build your plan', desc: 'Answer a few questions and Claude will design a week-by-week plan that fits your goals and schedule. Every task links to the right page here.', actions: current ? `<button class="btn ghost" data-back>${S.icon('left')} Back to plan</button>` : '<a class="btn ghost" href="#/plan">Use the standard 8-week roadmap</a>' })}
       <div class="card flush" data-chat></div>
       <div class="plan-bar card">
         <span class="muted small" data-hint>Answer a couple of questions first.</span><span class="spacer"></span>
@@ -163,7 +163,7 @@ ${transcript}`;
       const plan = getPlan();
       if (plan && plan.weeks) { planView(root, plan); return; }
       if (!S.ai.hasChat()) {
-        root.innerHTML = `${S.ui.pageHead({ kicker: 'Track', title: 'Study plan', desc: 'Chat with the AI coach about your goals and schedule, and it builds a personal week-by-week plan for you.' })}
+        root.innerHTML = `${S.ui.pageHead({ title: 'Study plan', desc: 'Chat with the AI coach about your goals and schedule, and it builds a personal week-by-week plan for you.' })}
           ${S.aiKeyNeeded('The personal study plan')}
           <p class="center muted">No key? Follow the standard <a href="#/plan">8-week N5 roadmap</a> instead.</p>`;
         return;

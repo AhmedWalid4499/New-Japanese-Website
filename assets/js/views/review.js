@@ -6,14 +6,14 @@
   // Every deck is a list of { id, front, back, detail, speak, bm }
   const DECKS = {
     vocab: { label: 'Vocabulary', glyph: '語', cards: (q) => VOCAB.filter((v) => !q.cat || v.cat === q.cat).map((v) => ({ id: `v:${v.jp}`, front: v.jp, back: v.en, detail: v.read, speak: v.jp, bm: `vocab_${v.jp}` })) },
-    kanji: { label: 'Kanji', glyph: '漢', cards: () => KANJI.map((k) => ({ id: `k:${k.char}`, front: k.char, back: k.meaning, detail: `On ${k.on} · Kun ${k.kun || '—'}`, speak: (k.kun || k.on).split('・')[0], bm: `kanji_${k.char}` })) },
+    kanji: { label: 'Kanji', glyph: '漢', cards: () => KANJI.map((k) => ({ id: `k:${k.char}`, front: k.char, back: k.meaning, detail: `On ${k.on}   Kun ${k.kun || '—'}`, speak: (k.kun || k.on).split('・')[0], bm: `kanji_${k.char}` })) },
     grammar: { label: 'Grammar', glyph: '文', cards: () => GRAMMAR_SECTIONS.flatMap((s) => s.items.map((g, i) => ({ id: `g:${s.id}_${i}`, front: g.pattern, back: g.meaning, detail: g.structure, speak: g.examples?.[0]?.jp, bm: `gc_${s.id}_${i}` }))) },
     adj: { label: 'Adjective opposites', glyph: '形', cards: () => ADJ_PAIRS.map((p) => ({ id: `a:${p.a.jp}-${p.b.jp}`, front: p.a.jp, back: `${p.b.jp}`, detail: `${p.a.en} ⟷ ${p.b.en}`, speak: p.a.jp, backJp: true })) },
     kana: { label: 'Kana', glyph: 'あ', cards: () => [...HIRAGANA_ROWS, ...KATAKANA_ROWS].flatMap((r) => r.cells).filter((c) => c.k).map((c) => ({ id: `h:${c.k}`, front: c.k, back: c.r, detail: '', speak: c.k })) },
     phrases: { label: 'Survival phrases', glyph: '話', cards: () => SURVIVAL_PHRASES.map((p) => ({ id: `p:${S.phraseId(p)}`, front: p.jp, back: p.en, detail: p.rom, speak: p.jp, bm: S.phraseId(p) })) },
     custom: { label: 'My words & kanji', glyph: '私', cards: () => [
       ...S.store.custom.list('vocab').map((v) => ({ id: `cv:${v.jp}`, front: v.jp, back: v.en, detail: v.read, speak: v.jp })),
-      ...S.store.custom.list('kanji').map((k) => ({ id: `ck:${k.char}`, front: k.char, back: k.meaning, detail: `On ${k.on || '—'} · Kun ${k.kun || '—'}`, speak: k.kun || k.on })),
+      ...S.store.custom.list('kanji').map((k) => ({ id: `ck:${k.char}`, front: k.char, back: k.meaning, detail: `On ${k.on || '—'}   Kun ${k.kun || '—'}`, speak: k.kun || k.on })),
     ] },
     bookmarks: { label: 'Bookmarked', glyph: '印', cards: () => { const b = S.store.bm.all(); return ['vocab', 'kanji', 'grammar', 'phrases'].flatMap((d) => DECKS[d].cards({})).filter((c) => c.bm && b[c.bm]); } },
   };
@@ -28,18 +28,18 @@
 
   function picker(root) {
     root.innerHTML = `
-      ${S.ui.pageHead({ kicker: 'Practice', title: 'Flashcards', jp: 'おぼえる', desc: 'Each session mixes cards that are due with a few new ones. Rate yourself honestly — <b>Again</b> brings a card back soon, <b>Easy</b> pushes it weeks away.' })}
+      ${S.ui.pageHead({ title: 'Flashcards', jp: 'おぼえる', desc: 'Each session mixes cards that are due with a few new ones. Rate yourself honestly — <b>Again</b> brings a card back soon, <b>Easy</b> pushes it weeks away.' })}
       <div class="deck-grid">${Object.entries(DECKS).map(([key, d]) => {
         const st = deckStats(d.cards({}));
         return `<button class="card deck" data-deck="${key}" ${st.total ? '' : 'disabled'}>
-          <span class="glyph big" lang="ja">${d.glyph}</span>
+          <span class="sq" lang="ja">${d.glyph}</span>
           <span class="deck-name">${esc(d.label)}</span>
-          <span class="deck-meta">${st.total} cards · ${st.mastered} mastered</span>
+          <span class="deck-meta">${st.mastered} of ${st.total} mastered</span>
           ${S.ui.bar(S.pct(st.mastered, st.total), 'good')}
           <span class="deck-due">${st.due ? S.ui.badge(`${st.due} due`, 'primary') : st.fresh ? S.ui.badge(`${Math.min(NEW_PER_SESSION, st.fresh)} new`, 'soft') : st.total ? S.ui.badge('All caught up', 'good') : S.ui.badge('Empty')}</span>
         </button>`;
       }).join('')}</div>
-      <section class="card tip"><h2 class="card-title">Keyboard shortcuts</h2><p class="muted"><kbd>Space</kbd> flip · <kbd>1</kbd> Again · <kbd>2</kbd> Good · <kbd>3</kbd> Easy</p></section>`;
+      <p class="muted small keys"><span><kbd>Space</kbd> Flip</span><span><kbd>1</kbd> Again</span><span><kbd>2</kbd> Good</span><span><kbd>3</kbd> Easy</span></p>`;
     root.addEventListener('click', (e) => { const d = e.target.closest('[data-deck]'); if (d) S.go(`review?deck=${d.dataset.deck}`); });
   }
 
@@ -55,15 +55,15 @@
     const total = queue.length;
     let done = 0, flipped = false;
     const tally = [0, 0, 0];
-    const title = `${deck.label}${q.cat ? ` · ${S.vocabLabel(q.cat)}` : ''}`;
+    const title = `${deck.label}${q.cat ? `: ${S.vocabLabel(q.cat)}` : ''}`;
 
     if (!queue.length) {
-      root.innerHTML = `${S.ui.pageHead({ kicker: 'Flashcards', title })}
+      root.innerHTML = `${S.ui.pageHead({ title })}
         ${S.ui.empty('All caught up!', 'Nothing is due in this deck right now. Come back later, or practise anyway.', `<div class="row gap center"><button class="btn primary" data-go="review?deck=${deckKey}${q.cat ? `&cat=${q.cat}` : ''}&mode=cram">Practise 20 random cards</button><button class="btn" data-go="review">All decks</button></div>`)}`;
       return;
     }
 
-    root.innerHTML = `${S.ui.pageHead({ kicker: 'Flashcards', title, actions: `<button class="btn ghost" data-go="review">${S.icon('left')} All decks</button>` })}
+    root.innerHTML = `${S.ui.pageHead({ title, actions: `<button class="btn ghost" data-go="review">${S.icon('left')} All decks</button>` })}
       <div class="fc-wrap"><div class="fc-progress"><span data-left></span>${S.ui.bar(0)}</div><div data-stage></div></div>`;
     const stage = S.$('[data-stage]', root);
 
@@ -77,7 +77,7 @@
         <div class="flashcard" data-flip tabindex="0" role="button" aria-label="Flip card">
           <div class="fc-face fc-front">
             <span class="fc-state">${st ? `Box ${st.box}` : 'New'}</span>
-            <div class="fc-text ${c.front.length > 8 ? 'long' : ''}" lang="ja">${esc(c.front)}</div>
+            <div class="fc-text ${c.front.length > 6 ? 'long' : c.front.length === 1 ? 'one' : ''}" lang="ja">${esc(c.front)}</div>
             <div class="fc-hint">Tap or press Space to reveal</div>
           </div>
           <div class="fc-face fc-back">

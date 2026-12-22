@@ -7,7 +7,7 @@
     render(root) {
       let cat = 'all', answers = {}, orders = {}, saved = false;
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Practice', title: 'Sentence drills', jp: 'れんしゅう', desc: 'Choose what fills the blank. Each question explains the rule after you answer.' })}
+        ${S.ui.pageHead({ title: 'Sentence drills', jp: 'れんしゅう', desc: 'Choose what fills the blank. Each question explains the rule after you answer.' })}
         <div class="toolbar sticky">${S.ui.chips('cat', CATS.map(([value, label]) => ({ value, label, count: value === 'all' ? SP_QUESTIONS.length : SP_QUESTIONS.filter((q) => q.cat === value).length })), cat)}
           <div class="score-pill" data-score></div><button class="btn ghost sm" data-reset>${S.icon('refresh')} Reset</button></div>
         <div class="stack" data-list></div>`;
@@ -18,7 +18,7 @@
         const qs = current();
         const done = qs.filter(({ i }) => answers[i] != null);
         const right = done.filter(({ q, i }) => answers[i] === q.ans).length;
-        S.$('[data-score]', root).innerHTML = `<b>${right}</b> / ${done.length} correct · ${qs.length - done.length} left`;
+        S.$('[data-score]', root).innerHTML = `<b>${right}</b> / ${done.length} correct, ${qs.length - done.length} left`;
         if (!saved && qs.length && done.length === qs.length) {
           saved = true;
           S.store.scores.add('Sentence Drills', right, qs.length);

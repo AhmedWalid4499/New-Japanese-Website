@@ -1,7 +1,7 @@
 // Progress — streaks, activity heatmap, mastery per area and quiz history.
 (function (S) {
   const esc = S.esc;
-  const WEEKS = 18;
+  const WEEKS = 50;
 
   function heatmap() {
     const act = S.store.activity.map();
@@ -28,18 +28,18 @@
         scores.forEach((s) => { if (!best[s.type] || s.pct > best[s.type].pct) best[s.type] = s; });
 
         root.innerHTML = `
-          ${S.ui.pageHead({ kicker: 'Track', title: 'Progress', jp: 'しんちょく', desc: 'Everything counts: flashcard reviews, quizzes, and items you mark as known.', actions: `<a class="btn ghost" href="#/account">${S.icon('download')} Backup & data</a>` })}
+          ${S.ui.pageHead({ title: 'Progress', jp: 'しんちょく', desc: 'Everything counts: flashcard reviews, quizzes, and items you mark as known.', actions: `<a class="btn ghost" href="#/account">${S.icon('download')} Backup & data</a>` })}
           <div class="stat-cards">
-            <div class="card stat-card"><span class="streak ${st.studiedToday ? 'lit' : ''}">${S.icon('flame')}</span><b>${st.current}</b><span>Current streak</span></div>
-            <div class="card stat-card"><b>${st.best}</b><span>Best streak</span></div>
-            <div class="card stat-card"><b>${days}</b><span>Days studied</span></div>
-            <div class="card stat-card"><b>${scores.length}</b><span>Quizzes taken</span></div>
-            <div class="card stat-card"><b>${scores.length ? avg + '%' : '—'}</b><span>Average score</span></div>
+            <div class="stat-card"><span class="streak ${st.studiedToday ? 'lit' : ''}">${S.icon('flame')}</span><b>${st.current}</b><span>Current streak</span></div>
+            <div class="stat-card"><b>${st.best}</b><span>Best streak</span></div>
+            <div class="stat-card"><b>${days}</b><span>Days studied</span></div>
+            <div class="stat-card"><b>${scores.length}</b><span>Quizzes taken</span></div>
+            <div class="stat-card"><b>${scores.length ? avg + '%' : '—'}</b><span>Average score</span></div>
           </div>
           <section class="card"><h2 class="card-title">Activity</h2>${heatmap()}</section>
           <div class="grid-2">
             <section class="card"><h2 class="card-title">Mastery</h2>
-              <ul class="bars">${S.mastery().map((m) => `<li><a href="#/${m.route}"><span lang="ja" class="glyph sm">${m.glyph}</span>${esc(m.label)}</a>${S.ui.bar(S.pct(m.done, m.total), 'good')}<b>${m.done}/${m.total}</b></li>`).join('')}</ul>
+              <ul class="bars">${S.mastery().map((m) => `<li><a href="#/${m.route}">${esc(m.label)}</a>${S.ui.bar(S.pct(m.done, m.total), 'good')}<b>${m.done}/${m.total}</b></li>`).join('')}</ul>
               <p class="muted small">Kana, kanji and vocabulary count once mastered in flashcards (box 4+). The rest count when you mark them “Know it”.</p>
             </section>
             <section class="card"><h2 class="card-title">Personal bests</h2>
@@ -58,6 +58,8 @@
         if (clr) clr.addEventListener('click', () => { if (S.confirm('Clear your whole quiz history? This cannot be undone.')) { S.store.scores.clear(); paint(); } });
       };
       paint();
+      const hm = S.$('.heatmap', root); // newest weeks first in view on small screens
+      hm.scrollLeft = hm.scrollWidth;
     },
   });
 })(window.S);

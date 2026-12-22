@@ -9,7 +9,7 @@
       const revealed = new Set();
       const rate = String(S.store.settings.get('ttsRate'));
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Practice', title: 'Listening', jp: 'ききとり', desc: 'Press play, try to understand, then reveal. Repeating out loud after each sentence (shadowing) builds speaking too.' })}
+        ${S.ui.pageHead({ title: 'Listening', jp: 'ききとり', desc: 'Press play, try to understand, then reveal. Repeating out loud after each sentence (shadowing) builds speaking too.' })}
         ${S.tts.supported ? '' : '<div class="callout warn">Your browser has no speech engine. Try Chrome, Edge or Safari for listening practice.</div>'}
         <div class="toolbar">
           ${S.ui.chips('speed', SPEEDS.map(([value, label]) => ({ value, label: `${label} ${value}×` })), SPEEDS.some(([v]) => v === rate) ? rate : '0.85')}

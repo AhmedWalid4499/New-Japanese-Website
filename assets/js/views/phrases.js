@@ -13,7 +13,7 @@
       let cat = 'all';
       const target = params[0] != null ? SURVIVAL_PHRASES[+params[0]] : null;
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Learn', title: 'Survival phrases', jp: 'かいわ', desc: 'Phrases you could use in Japan tomorrow, organised by situation. Blanks (___) are where you add your own word.' })}
+        ${S.ui.pageHead({ title: 'Survival phrases', jp: 'かいわ', desc: 'Phrases you could use in Japan tomorrow, organised by situation. Blanks (___) are where you add your own word.' })}
         <div class="toolbar sticky">${S.ui.chips('cat', [{ value: 'all', label: 'All', count: SURVIVAL_PHRASES.length }, ...Object.entries(CATS).map(([value, label]) => ({ value, label, count: SURVIVAL_PHRASES.filter((p) => p.cat === value).length }))], cat)}</div>
         <div data-list></div>`;
       const list = S.$('[data-list]', root);

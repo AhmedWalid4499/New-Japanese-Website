@@ -24,7 +24,7 @@
     render(root, { query }) {
       let tab = CONTENT[query.tab] ? query.tab : 'basics';
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Learn', title: 'Numbers & time', jp: 'すうじ', desc: 'Prices, times, dates and phone numbers appear all over the N5 exam. Tap any card to hear it.', actions: `<button class="btn primary" data-go="quiz?type=numbers">${S.icon('target')} Numbers quiz</button>` })}
+        ${S.ui.pageHead({ title: 'Numbers & time', jp: 'すうじ', desc: 'Prices, times, dates and phone numbers appear all over the N5 exam. Tap any card to hear it.', actions: `<button class="btn primary" data-go="quiz?type=numbers">${S.icon('target')} Numbers quiz</button>` })}
         <div class="toolbar">${S.ui.tabs('tab', TABS, tab)}</div>
         <div class="stack" data-body></div>`;
       const body = S.$('[data-body]', root);

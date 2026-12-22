@@ -39,7 +39,7 @@
     const formChecks = (kind) => Object.entries(formsFor(kind)).map(([f, d]) =>
       `<label class="check-pill"><input type="checkbox" value="${formKey(kind, f)}" ${c.forms.includes(formKey(kind, f)) ? 'checked' : ''}><span><b lang="ja">${esc(d.jp)}</b> ${esc(d.label)}</span></label>`).join('');
     root.innerHTML = `
-      ${S.ui.pageHead({ kicker: 'Practice', title: 'Conjugation trainer', jp: 'かつよう', desc: 'Drill verb and adjective forms until they come out automatically. Type the answer (romaji is fine — it turns into kana) or pick from four options. Every answer comes with the rule.' })}
+      ${S.ui.pageHead({ title: 'Conjugation trainer', jp: 'かつよう', desc: 'Drill verb and adjective forms until they come out automatically. Type the answer (romaji is fine — it turns into kana) or pick from four options. Every answer comes with the rule.' })}
       <section class="card conj-setup">
         <div class="field-label">Words</div>
         ${S.ui.chips('kind', [{ value: 'verb', label: `Verbs (${C.VERBS.length})` }, { value: 'adj', label: `Adjectives (${C.ADJS.length})` }, { value: 'both', label: 'Both' }], c.kind)}
@@ -101,7 +101,7 @@
           ${S.ui.bar(S.pct(i, qs.length))}
           <section class="card conj-card">
             <div class="conj-word"><span lang="ja">${esc(q.w.dict)}</span> ${S.ui.speak(q.w.dict, { slow: false })}</div>
-            <div class="muted">${esc(q.w.en)} · ${S.ui.badge(C.GROUP_NAME[q.w.group], 'soft')}</div>
+            <div class="muted">${esc(q.w.en)} ${S.ui.badge(C.GROUP_NAME[q.w.group], 'soft')}</div>
             <div class="conj-arrow">${S.icon('down')}</div>
             <div class="conj-target"><b>${esc(fd.label)}</b> <span class="muted" lang="ja">${esc(fd.jp)}</span></div>
             ${opts ? `<div class="options">${opts.map((o, k) => `<button class="option" data-o="${esc(o)}"><span class="opt-letter">${k + 1}</span><span lang="ja">${esc(o)}</span></button>`).join('')}</div>`
@@ -141,7 +141,7 @@
       S.store.activity.log(qs.length);
       if (pct >= 80) S.confetti();
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Conjugation trainer', title: 'Drill complete' })}
+        ${S.ui.pageHead({ title: 'Drill complete' })}
         <section class="card result">
           <div class="result-head">${S.ui.ring(pct, { size: 88, stroke: 8, tone: S.ui.scoreTone(pct) })}
             <div><h2>${score} of ${qs.length} correct</h2><p class="lead">${pct === 100 ? 'Flawless — 完璧！' : pct >= 80 ? 'Excellent — these forms are sticking.' : 'Keep drilling — repetition makes it automatic.'}</p></div></div>

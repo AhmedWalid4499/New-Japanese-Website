@@ -9,7 +9,7 @@
       let cat = query.cat || 'all', q = query.q || '';
       const cats = S.uniq(VOCAB.map((v) => v.cat));
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Learn', title: 'Vocabulary', jp: 'ごい', desc: `${VOCAB.length} essential N5 words grouped by topic. Tap the speaker to hear any word.`, actions: `<button class="btn" data-add>${S.icon('plus')} Add word</button><button class="btn primary" data-study>${S.icon('cards')} Study as flashcards</button>` })}
+        ${S.ui.pageHead({ title: 'Vocabulary', jp: 'ごい', desc: `${VOCAB.length} essential N5 words grouped by topic. Tap the speaker to hear any word.`, actions: `<button class="btn" data-add>${S.icon('plus')} Add word</button><button class="btn primary" data-study>${S.icon('cards')} Study as flashcards</button>` })}
         <div class="toolbar sticky">
           ${S.ui.chips('cat', [{ value: 'all', label: 'All', count: VOCAB.length }, ...cats.map((c) => ({ value: c, label: S.vocabLabel(c), count: VOCAB.filter((v) => v.cat === c).length })), { value: 'mine', label: 'Mine', count: S.store.custom.list('vocab').length }], cat)}
           ${S.ui.searchBox('Search Japanese, romaji or English', q)}

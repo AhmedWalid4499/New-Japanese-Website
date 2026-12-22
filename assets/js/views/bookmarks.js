@@ -15,7 +15,7 @@
     render(root) {
       let type = 'all';
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Track', title: 'Bookmarks', jp: 'しおり', desc: 'Tap the star on any grammar point, kanji, word or phrase to save it here.', actions: `<button class="btn primary" data-go="review?deck=bookmarks">${S.icon('cards')} Review as flashcards</button>` })}
+        ${S.ui.pageHead({ title: 'Bookmarks', jp: 'しおり', desc: 'Tap the star on any grammar point, kanji, word or phrase to save it here.', actions: `<button class="btn primary" data-go="review?deck=bookmarks">${S.icon('cards')} Review as flashcards</button>` })}
         <div class="toolbar" data-chipbar></div>
         <div class="stack" data-list></div>`;
       const list = S.$('[data-list]', root);

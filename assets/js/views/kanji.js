@@ -12,13 +12,13 @@
       body: `<div class="kanji-detail">
         <div class="kanji-detail-main">
           <div class="kanji-hero" lang="ja">${esc(k.char)}</div>
-          <div class="row gap center">${S.ui.speak(k.kun ? k.kun.split('・')[0] : k.on.split('・')[0], { slow: false, label: 'Listen' })}${custom ? '' : S.ui.bm(k._id, { type: 'kanji', label: k.char, char: k.char, detail: `${k.meaning} · On ${k.on} · Kun ${k.kun || '—'}` })}</div>
+          <div class="row gap center">${S.ui.speak(k.kun ? k.kun.split('・')[0] : k.on.split('・')[0], { slow: false, label: 'Listen' })}${custom ? '' : S.ui.bm(k._id, { type: 'kanji', label: k.char, char: k.char, detail: `${k.meaning}, On ${k.on}, Kun ${k.kun || '—'}` })}</div>
           <dl class="facts">
             <div><dt>Meaning</dt><dd>${esc(k.meaning)}</dd></div>
             <div><dt>On’yomi</dt><dd lang="ja">${esc(k.on || '—')}</dd></div>
             <div><dt>Kun’yomi</dt><dd lang="ja">${esc(k.kun || '—')}</dd></div>
             <div><dt>Strokes</dt><dd>${esc(k.strokes || '?')}</dd></div>
-            <div><dt>Flashcard</dt><dd>${cards ? (cards.box >= 4 ? S.ui.badge('Mastered', 'good') : S.ui.badge(`Learning · box ${cards.box}`, 'soft')) : S.ui.badge('Not studied yet')}</dd></div>
+            <div><dt>Flashcard</dt><dd>${cards ? (cards.box >= 4 ? S.ui.badge('Mastered', 'good') : S.ui.badge(`Learning, box ${cards.box}`, 'soft')) : S.ui.badge('Not studied yet')}</dd></div>
           </dl>
           ${custom ? `<button class="btn ghost sm" data-del>${S.icon('trash')} Delete custom kanji</button>` : ''}
         </div>
@@ -40,7 +40,7 @@
     render(root, { params }) {
       let cat = 'all', q = '';
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Learn', title: 'Kanji', jp: 'かんじ', desc: `All ${KANJI.length} N5 kanji. Open one to see readings, example words and its stroke order.`, actions: `<button class="btn" data-add>${S.icon('plus')} Add kanji</button><button class="btn primary" data-go="review?deck=kanji">${S.icon('cards')} Flashcards</button>` })}
+        ${S.ui.pageHead({ title: 'Kanji', jp: 'かんじ', desc: `All ${KANJI.length} N5 kanji. Open one to see readings, example words and its stroke order.`, actions: `<button class="btn" data-add>${S.icon('plus')} Add kanji</button><button class="btn primary" data-go="review?deck=kanji">${S.icon('cards')} Flashcards</button>` })}
         <div class="toolbar sticky">
           ${S.ui.chips('cat', CATS.map(([value, label]) => ({ value, label, count: value === 'all' ? null : value === 'mine' ? S.store.custom.list('kanji').length : KANJI.filter((k) => k.cat === value).length })), cat)}
           ${S.ui.searchBox('Search by kanji, meaning or reading')}

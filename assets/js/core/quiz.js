@@ -72,7 +72,7 @@
             ${q.options.map((o, i) => `<button class="option" data-opt="${i}"><kbd>${i + 1}</kbd><span lang="ja">${esc(o)}</span></button>`).join('')}
           </div>
           <div class="feedback" data-feedback aria-live="polite"></div>
-          <div class="quiz-actions"><button class="btn primary" data-next hidden>${idx + 1 < qs.length ? 'Next' : 'See results'} ${S.icon('arrow')}</button></div>
+          <div class="quiz-actions"><button class="btn primary" data-next hidden>${idx + 1 < qs.length ? 'Next' : 'See results'}</button></div>
         </div>`;
       S.$$('[data-opt]', root).forEach((b) => b.addEventListener('click', () => choose(+b.dataset.opt)));
       S.$('[data-next]', root).addEventListener('click', next);

@@ -36,21 +36,21 @@
   function list(root) {
     const r = results();
     root.innerHTML = `
-      ${S.ui.pageHead({ kicker: 'Practice', title: 'Dialogues', jp: 'かいわ', desc: 'Listening the JLPT way: read the situation, listen to the conversation (no text!), answer, then check the transcript. Turn on ChatGPT voice in settings to hear two natural voices.' })}
+      ${S.ui.pageHead({ title: 'Dialogues', jp: 'かいわ', desc: 'Listening the JLPT way: read the situation, listen to the conversation (no text!), answer, then check the transcript. Turn on ChatGPT voice in settings to hear two natural voices.' })}
       <section class="card ai-gen">
-        <div class="grow"><h2 class="card-title">${S.icon('spark')} New conversation</h2>
+        <div class="grow"><h2 class="card-title">New conversation</h2>
           <p class="muted">Claude writes a fresh JLPT-style dialogue${S.ai.useVoice() ? ' and ChatGPT voices both speakers' : ''}.</p></div>
         ${S.ai.hasChat() ? `<form class="row gap wrap" data-gen>
           <input name="topic" placeholder="Situation, e.g. buying train tickets" maxlength="80">
           <select name="level">${Object.entries(LEVELS).map(([k, v]) => `<option value="${k}" ${k === '2' ? 'selected' : ''}>${v}</option>`).join('')}</select>
-          <button class="btn primary" type="submit">${S.icon('spark')} Create</button></form>`
-          : `<a class="btn" href="#/account?ai=1">${S.icon('pencil')} Add a Claude key to generate dialogues</a>`}
+          <button class="btn primary" type="submit">Create</button></form>`
+          : `<a class="btn" href="#/account?ai=1">${S.icon('pencil')} Add a Claude key</a>`}
       </section>
       ${[1, 2, 3].map((lv) => {
         const items = all().filter((d) => (d.level || 2) === lv);
         return items.length ? `<section class="section-block"><h2 class="section-title">${LEVELS[lv]} <span class="muted">${items.length}</span></h2><div class="story-grid">${items.map((d) => `
           <a class="story-card ${r[`dlg_${d.id}`] ? 'done' : ''}" href="#/dialogues/${esc(d.id)}">
-            <span class="story-jp">${S.icon('volume')}</span><b>${esc(d.title)}</b><small class="muted">${esc(d.scene)}</small>
+            <b>${esc(d.title)}</b><small class="muted">${esc(d.scene)}</small>
             <span class="row gap-sm">${d.ai ? S.ui.badge('AI', 'primary') : ''}${r[`dlg_${d.id}`] ? `<span class="muted small">${S.icon('check')} ${r[`dlg_${d.id}`].best}%</span>` : ''}</span>
           </a>`).join('')}</div></section>` : '';
       }).join('')}`;
@@ -121,7 +121,7 @@
     const qs = d.questions || [];
     const paintQ = () => {
       const n = Object.keys(picked).length, score = qs.filter((q, i) => picked[i] === q.ans).length;
-      qel.innerHTML = `<h2 class="card-title"><span class="glyph sm" lang="ja">問</span> Questions</h2>
+      qel.innerHTML = `<h2 class="card-title">Questions</h2>
         <ol class="cq-list">${qs.map((q, i) => `<li class="cq"><div class="cq-q">${esc(q.q)}</div>
           <div class="options inline">${q.opts.map((o, k) => `<button class="option sm ${picked[i] != null && k === q.ans ? 'correct' : ''} ${picked[i] === k && k !== q.ans ? 'wrong' : ''}" data-q="${i}" data-k="${k}" ${picked[i] != null ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div></li>`).join('')}</ol>
         ${n === qs.length && qs.length ? `<div class="cq-result ${score === qs.length ? 'pass' : ''}"><b>${score}/${qs.length}</b> ${score === qs.length ? '— you caught everything! すごい！' : '— open the transcript and listen again while reading.'}</div>` : ''}`;

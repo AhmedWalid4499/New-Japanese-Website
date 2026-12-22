@@ -5,16 +5,16 @@
 
   function intro(root) {
     root.innerHTML = `
-      ${S.ui.pageHead({ kicker: 'Practice', title: 'Writing', jp: 'さくぶん', desc: 'Translate each sentence into Japanese (kana is fine), check it against the model answer, and rate yourself honestly.' })}
+      ${S.ui.pageHead({ title: 'Writing', jp: 'さくぶん', desc: 'Translate each sentence into Japanese (kana is fine), check it against the model answer, and rate yourself honestly.' })}
       <section class="card center hero-card">
-        <div class="glyph huge" lang="ja">書</div>
+        <div class="sq xl" lang="ja">書</div>
         <h2>${PER_ROUND} random sentences</h2>
         <p class="muted">Drawn from a pool of ${WRITING_ITEMS.length}. Each comes with a grammar hint after you check.</p>
         <button class="btn primary" data-start>${S.icon('play')} Start writing</button>
         ${S.ai.hasChat() ? '<p class="muted small">Sensei (Claude) can check every answer — any correct way of saying it counts.</p>' : '<p class="muted small"><a href="#/account?ai=1">Add a Claude key</a> to have Sensei check your answers.</p>'}
       </section>
       <section class="section-block"><h2 class="section-title">Free writing <span class="muted">corrected by Sensei</span></h2>
-        <div class="tile-grid">${DIARY_PROMPTS.map((p, i) => `<button class="tile" data-diary="${i}"><span class="glyph" lang="ja">${p.glyph}</span><span><b>${esc(p.title)}</b><small>${esc(p.hint)}</small></span></button>`).join('')}</div>
+        <div class="tile-grid">${DIARY_PROMPTS.map((p, i) => `<button class="tile" data-diary="${i}"><span class="sq" lang="ja">${p.glyph}</span><span><b>${esc(p.title)}</b><small>${esc(p.hint)}</small></span></button>`).join('')}</div>
       </section>`;
     S.$('[data-start]', root).addEventListener('click', () => round(root));
     S.$$('[data-diary]', root).forEach((b) => b.addEventListener('click', () => diary(root, DIARY_PROMPTS[+b.dataset.diary])));
@@ -32,10 +32,10 @@
   function diary(root, p) {
     window.scrollTo(0, 0);
     root.innerHTML = `
-      ${S.ui.pageHead({ kicker: 'Free writing', title: p.title, desc: `${esc(p.hint)} Write in kana (romaji isn’t checked). Sensei will correct each sentence and explain why.`, actions: `<button class="btn ghost" data-quit>${S.icon('left')} Back</button>` })}
+      ${S.ui.pageHead({ title: p.title, desc: `${esc(p.hint)} Write in kana (romaji isn’t checked). Sensei will correct each sentence and explain why.`, actions: `<button class="btn ghost" data-quit>${S.icon('left')} Back</button>` })}
       <section class="card">
         <textarea class="writing-input diary" lang="ja" rows="6" placeholder="きょうは…" aria-label="Your writing" data-text>${esc(S.store.read('sakura_diary_draft', {})[p.title] || '')}</textarea>
-        <div class="row gap wrap"><button class="btn primary" data-correct ${S.ai.hasChat() ? '' : 'disabled'}>${S.icon('spark')} Correct my writing</button>
+        <div class="row gap wrap"><button class="btn primary" data-correct ${S.ai.hasChat() ? '' : 'disabled'}>Correct my writing</button>
           ${S.ai.hasChat() ? '' : '<a class="btn ghost" href="#/account?ai=1">Add a Claude key</a>'}</div>
       </section>
       <section class="card" data-out hidden></section>`;
@@ -67,13 +67,13 @@
     const items = S.sample(WRITING_ITEMS, PER_ROUND);
     const ratings = {};
     root.innerHTML = `
-      ${S.ui.pageHead({ kicker: 'Writing', title: 'Translate into Japanese', actions: `<button class="btn ghost" data-quit>${S.icon('left')} Back</button>` })}
+      ${S.ui.pageHead({ title: 'Translate into Japanese', actions: `<button class="btn ghost" data-quit>${S.icon('left')} Back</button>` })}
       <div class="stack" data-items>${items.map((it, i) => `
         <section class="card writing" data-i="${i}">
           <div class="kicker">Sentence ${i + 1} of ${items.length}</div>
           <h3 class="writing-prompt">${esc(it.en)}</h3>
           <textarea class="writing-input" lang="ja" rows="2" placeholder="Write in Japanese…" aria-label="Your answer"></textarea>
-          <div class="row gap">${S.ai.hasChat() ? `<button class="btn sm primary" data-ai>${S.icon('spark')} Check with Sensei</button>` : ''}<button class="btn sm" data-check>${S.icon('eye')} ${S.ai.hasChat() ? 'Show model answer' : 'Check'}</button></div>
+          <div class="row gap">${S.ai.hasChat() ? `<button class="btn sm primary" data-ai>Check with Sensei</button>` : ''}<button class="btn sm" data-check>${S.icon('eye')} ${S.ai.hasChat() ? 'Show model answer' : 'Check'}</button></div>
           <div class="ai-verdict" data-verdict hidden></div>
           <div class="model" hidden>
             <div class="muted small">Model answer</div>

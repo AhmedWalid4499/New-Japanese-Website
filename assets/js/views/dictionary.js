@@ -50,7 +50,7 @@
     render(root, { query }) {
       let words = [];
       root.innerHTML = `
-        ${S.ui.pageHead({ kicker: 'Explore', title: 'Dictionary', jp: 'じしょ', desc: 'Search in Japanese (kanji or kana), romaji, or English. Powered by <a href="https://jotoba.de" target="_blank" rel="noopener">Jotoba</a>.' })}
+        ${S.ui.pageHead({ title: 'Dictionary', jp: 'じしょ', desc: 'Search in Japanese (kanji or kana), romaji, or English. Powered by <a href="https://jotoba.de" target="_blank" rel="noopener">Jotoba</a>.' })}
         <form class="dict-form card" role="search">
           ${S.ui.searchBox('e.g. 食べる, たべる, eat, 水', query.q || '')}
           <button class="btn primary" type="submit">Search</button>

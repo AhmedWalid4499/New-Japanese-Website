@@ -3,15 +3,20 @@
   const esc = S.esc;
   const ui = {};
 
-  ui.pageHead = ({ kicker = '', title, jp = '', desc = '', actions = '' }) => `
+  // The page title, on the section's colour field, with the page's character in a practice square
+  ui.pageHead = ({ title, jp = '', desc = '', actions = '' }) => {
+    const route = (location.hash.replace(/^#\/?/, '').split(/[/?]/)[0]) || 'home';
+    const nav = S.navItem && S.navItem(route);
+    return `
     <header class="page-head">
       <div class="page-head-text">
-        ${kicker ? `<div class="kicker">${esc(kicker)}</div>` : ''}
         <h1>${esc(title)}${jp ? ` <span class="h1-jp" lang="ja">${esc(jp)}</span>` : ''}</h1>
         ${desc ? `<p class="lead">${desc}</p>` : ''}
+        ${actions ? `<div class="page-head-actions">${actions}</div>` : ''}
       </div>
-      ${actions ? `<div class="page-head-actions">${actions}</div>` : ''}
+      ${nav ? `<span class="sq head-sq" lang="ja" aria-hidden="true">${nav.glyph}</span>` : ''}
     </header>`;
+  };
 
   // options: [{value, label, count?}]
   ui.chips = (name, options, active) => `
